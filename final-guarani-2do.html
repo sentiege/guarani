@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repaso de Guaraní — Guía Interactiva</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --primary: #1b4d3e;
+      --primary-light: #2a725c;
+      --accent: #d94e34;
+      --accent-soft: #fdece8;
+      --blue: #1e5aa8;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --shadow: 0 4px 14px rgba(0,0,0,0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #12352a 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 0.98rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 900px) {
+      .nav-bar { justify-content: center; }
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--primary-light);
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .mini-box strong {
+      color: var(--primary);
+    }
+
+    .guarani {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quote-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      font-style: italic;
+    }
+
+    .poem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      background: #fefce8;
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid #fde047;
+      margin-top: 0.75rem;
+    }
+
+    .poem-stanza {
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary-light);
+      background: #f0fdf4;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .feedback {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .toggle-btn {
+      margin-top: 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--bg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Guía de Repaso de Guaraní</h1>
+  <p>Material didáctico e interactivo: monedas y billetes, texto de David Galeano, gramática, Helio Vera, canto social y fonética.</p>
+</header>
+
+<nav class="nav-bar">
+  <a class="nav-btn" href="#monedas">Monedas y Billetes</a>
+  <a class="nav-btn" href="#galeano">David Galeano</a>
+  <a class="nav-btn" href="#gramatica">Gramática (Quiz)</a>
+  <a class="nav-btn" href="#helio">Helio Vera</a>
+  <a class="nav-btn" href="#canto">Purahéi Tekosãsorã</a>
+  <a class="nav-btn" href="#fonetica">Fonética y Semántica</a>
+</nav>
+
+<main>
+
+  <!-- 1. MONEDAS Y BILLETES -->
+  <section id="monedas" class="card">
+    <div class="card-header">
+      <h2 class="card-title">1. Moneda Paraguaya en Guaraní</h2>
+      <span class="badge">Vocabulario</span>
+    </div>
+
+    <h3>Regla rápida para contar</h3>
+    <div class="grid-3">
+      <div class="mini-box"><strong>10:</strong> <span class="guarani">Pa</span></div>
+      <div class="mini-box"><strong>100:</strong> <span class="guarani">Sa</span></div>
+      <div class="mini-box"><strong>1.000:</strong> <span class="guarani">Su</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Monedas actuales</h3>
+        <table>
+          <thead><tr><th>Valor</th><th>En Guaraní</th></tr></thead>
+          <tbody>
+            <tr><td>50 guaraníes</td><td><span class="guarani">Popoity guaraní</span> (col. <em>cinco de a diez</em>)</td></tr>
+            <tr><td>100 guaraníes</td><td><span class="guarani">Sa guaraní</span></td></tr>
+            <tr><td>500 guaraníes</td><td><span class="guarani">Saite guaraní</span></td></tr>
+            <tr><td>1.000 guaraníes</td><td><span class="guarani">Su guaraní</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3>Billetes</h3>
+        <table>
+          <thead><tr><th>Valor</th><th>En Guaraní</th></tr></thead>
+          <tbody>
+            <tr><td>2.000 guaraníes</td><td><span class="guarani">Mokõi su guarani</span></td></tr>
+            <tr><td>5.000 guaraníes</td><td><span class="guarani">Po su guarani</span></td></tr>
+            <tr><td>10.000 guaraníes</td><td><span class="guarani">Pa su guarani</span></td></tr>
+            <tr><td>20.000 guaraníes</td><td><span class="guarani">Mokõipa su guarani</span></td></tr>
+            <tr><td>50.000 guaraníes</td><td><span class="guarani">Popa su guarani</span></td></tr>
+            <tr><td>100.000 guaraníes</td><td><span class="guarani">Sa su guarani</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DAVID GALEANO -->
+  <section id="galeano" class="card">
+    <div class="card-header">
+      <h2 class="card-title">2. Análisis de texto: "Aníke ndepochy are"</h2>
+      <span class="badge">David Galeano</span>
+    </div>
+
+    <div class="quote-box">
+      “…..Emyanyhẽ nde reko opaite mba’e porãgui. Ha tapykuépe eheja py’aro ha jejahéi. Nde sy, nde rúpe akóinte etupanói ha eñakãity chupekuéra. Umíva ndive naiporãi eiko ndepochy are. Aníke vyroreíre ejahéi, ne’ambu’a térã nderovapuku chupekuéra. Upéva ndo’aporãi….”
+    </div>
+
+    <p><strong>Consigna:</strong> Entresaca del texto cuatro verbos, tres sustantivos, dos conjunciones y explica brevemente en español la idea del párrafo.</p>
+
+    <button class="toggle-btn" onclick="togglePanel('galeano-ans')">Ver solución sugerida</button>
+    <div id="galeano-ans" class="answer-panel">
+      <p><strong>Cuatro verbos:</strong> <em>emyanyhẽ</em> (llena), <em>eheja</em> (deja), <em>etupanói</em> (saluda/pide la bendición), <em>eñakãity</em> (inclina la cabeza/respeta), <em>eiko</em> (anda/vive), <em>ejahéi</em> (maltrata/ofende).</p>
+      <p><strong>Tres sustantivos:</strong> <em>sy</em> (madre), <em>ru</em> (padre), <em>py’aro</em> (rencor), <em>jejahéi</em> (maltrato/ofensa), <em>mba’e</em> (cosa).</p>
+      <p><strong>Dos conjunciones:</strong> <em>ha</em> (y), <em>térã</em> (o).</p>
+      <p><strong>Idea del párrafo en español:</strong> El texto aconseja llenar la vida de cosas buenas, dejar atrás el rencor y el maltrato, y respetar siempre a los padres pidiéndoles la bendición. Recomienda no guardarles enojo por mucho tiempo ni ofenderlos o ponerles mala cara por pequeñeces, porque esa actitud no está bien.</p>
+    </div>
+  </section>
+
+  <!-- 3. GRAMÁTICA INTERACTIVA -->
+  <section id="gramatica" class="card">
+    <div class="card-header">
+      <h2 class="card-title">3. Ejercicios de Gramática Guaraní</h2>
+      <span class="badge">Autoevaluación</span>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>I) Son sustantivos concretos (Ha’e tero andúva):</strong></p>
+      <div class="quiz-options">
+        <button class="opt-btn" onclick="checkOpt(this, true, 'q1')">1. apyka - pira - tetyma</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q1')">2. Luchi - vaka - jagua (Luchi es nombre propio)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q1')">3. ovecha - tesãi (tesãi es salud, abstracto)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q1')">4. py’aguapy - tekoayhu (abstractos)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q1')">5. ñana - mborayhu (mborayhu es abstracto)</button>
+      </div>
+      <div id="q1" class="feedback"></div>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>II) Son sustantivos compuestos (Ha’e teroeta):</strong></p>
+      <div class="quiz-options">
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q2')">1. sy - ao - tupa (simples)</button>
+        <button class="opt-btn" onclick="checkOpt(this, true, 'q2')">2. popyte - kuatiahai (po+pyte, kuatia+hai)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q2')">3. panambi - Kalo - kuimba’e</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q2')">4. py - po - ju (simples)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q2')">5. popinda - kuñakarai</button>
+      </div>
+      <div id="q2" class="feedback"></div>
+    </div>
+
+    <div class="quiz-item">
+      <p><strong>III) Son adjetivos indefinidos (Ha’e teroja kuaa’ỹva):</strong></p>
+      <div class="quiz-options">
+        <button class="opt-btn" onclick="checkOpt(this, true, 'q3')">1. oimeraẽ - mbovy</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q3')">2. mbohapy - che - ñaña (numeral, posesivo, calificativo)</button>
+        <button class="opt-btn" onclick="checkOpt(this, false, 'q3')">3. sa’yju - vevúi - amo (calificativos y demostrativo)</button>
+      </div>
+      <div id="q3" class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- 4. HELIO VERA -->
+  <section id="helio" class="card">
+    <div class="card-header">
+      <h2 class="card-title">4. Herencias del "Hueso Perdido"</h2>
+      <span class="badge">Helio Vera</span>
+    </div>
+    <p>En su obra <em>En busca del hueso perdido</em>, el escritor paraguayo Helio Vera analiza rasgos culturales y conductas sociales del Paraguay:</p>
+
+    <div class="grid-3">
+      <div class="mini-box">
+        <h3>Ñembotavy</h3>
+        <p>Hacerse el desentendido o el ignorante frente a una situación, norma o responsabilidad para evitar compromisos o consecuencias.</p>
+      </div>
+      <div class="mini-box">
+        <h3>Mbarete</h3>
+        <p>La ley del más fuerte o el uso del poder, la influencia o la autoridad por encima de las leyes y de la justicia formal.</p>
+      </div>
+      <div class="mini-box">
+        <h3>Vai vai</h3>
+        <p>Hacer las cosas de manera improvisada, apurada o descuidada ("así nomás"), sin planificación ni rigor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CANTO DE DENUNCIA SOCIAL -->
+  <section id="canto" class="card">
+    <div class="card-header">
+      <h2 class="card-title">5. Purahéi tekosãsorã (Canto de denuncia social)</h2>
+      <span class="badge">Lectura</span>
+    </div>
+
+    <h3>1. Ñamaña ta’angáre (Preguntas de observación)</h3>
+    <ul style="margin-left: 1.2rem;">
+      <li><em>Mba’épa jahecha?</em> (¿Qué vemos?)</li>
+      <li><em>Mba’énepa oñandu oĩva ko atype?</em> (¿Qué sentirán los que están en esta reunión/manifestación?)</li>
+      <li><em>Mba’épa ñañandu jahechávo ã mba’e?</em> (¿Qué sentimos al ver estas cosas?)</li>
+    </ul>
+
+    <h3>2. Ñamoñe’ẽ purahéi — <em>Tetãgua sapukái</em></h3>
+    <div class="poem-grid">
+      <div>
+        <div class="poem-stanza">
+          Pyhare, ku ijapyra’ỹva<br>
+          aretéma niko oiko<br>
+          ñane retãmíme oñua<br>
+          ha pytũ guýpe oguereko.
+        </div>
+        <div class="poem-stanza">
+          Marõpa nipuku osẽta<br>
+          kuarahy amo ñu pahápe<br>
+          ñande jopévo hatãpe<br>
+          ñane mombaymi haguã.
+        </div>
+        <div class="poem-stanza">
+          Purahéi pyahu ndojejokovéi<br>
+          yvytu jurúpe ipotypaite<br>
+          opa rupi oike ñane mbohory<br>
+          ñane mo’ãguĩ<br>
+          ja’évo ojupe peteĩ ñe’ẽme<br>
+          jaikopa haguã.
+        </div>
+      </div>
+      <div>
+        <div class="poem-stanza">
+          Tavy, tyre’ỹ, mboriahu,<br>
+          ñembyahýi pepoguýpe<br>
+          aretéma jaiko<br>
+          ha akói oñoirũ ondie<br>
+          ñorairõ reípe ñande ruguypa.
+        </div>
+        <div class="poem-stanza">
+          Ha’evemánte jake<br>
+          maymáva Paraguay<br>
+          japaymi ha ñapu’ã<br>
+          ha upéi jasapukái<br>
+          iñapysẽ ko’ẽtĩ<br>
+          pytã, morotĩ, hovy<br>
+          ñande poyvi joguaha<br>
+          osẽma la kuarahy<br>
+          hesãkãmba porãitéma<br>
+          ñande rape pyahurã.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FONÉTICA Y SEMÁNTICA -->
+  <section id="fonetica" class="card">
+    <div class="card-header">
+      <h2 class="card-title">6. Fonética y Semántica</h2>
+      <span class="badge">Conceptos clave</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-box">
+        <h3>Diptongos, Adiptongos y Triptongos</h3>
+        <p><strong>Diptongo:</strong> Unión de dos vocales en una misma sílaba (ej. <em>pu-ra-héi</em>, <em>ku-a-tia</em>).</p>
+        <p><strong>Adiptongo (Hiato):</strong> Dos vocales juntas que se pronuncian en sílabas distintas, común en guaraní cuando hay vocal tónica o marca nasal/oral separada (ej. <em>ka-’a</em>, <em>o-ĩ</em>).</p>
+        <p><strong>Triptongo:</strong> Unión de tres vocales en una sola sílaba (ej. <em>guai-ra</em>, <em>u-ru-guái</em>).</p>
+      </div>
+
+      <div class="mini-box">
+        <h3>Relaciones entre palabras</h3>
+        <p><strong>Hispanismos:</strong> Palabras tomadas del español y adaptadas al guaraní (ej. <em>kavaju</em>, <em>vaka</em>, <em>mesã</em>).</p>
+        <p><strong>Sinónimos:</strong> Significado igual o parecido (ej. <em>porã</em> / <em>iporãva</em>).</p>
+        <p><strong>Antónimos:</strong> Significado opuesto (ej. <em>porã</em> / <em>vai</em>, <em>tuicha</em> / <em>michĩ</em>).</p>
+        <p><strong>Parónimos:</strong> Escritura o sonido parecido, pero distinto significado (ej. <em>pyta</em> [talón] / <em>pytã</em> [rojo]).</p>
+        <p><strong>Homónimos:</strong> Se escriben o pronuncian igual pero tienen distinto significado según el contexto.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Guía de estudio de Guaraní — Lista para subir a GitHub Pages.
+</footer>
+
+<script>
+  function togglePanel(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function checkOpt(btn, isCorrect, feedbackId) {
+    const parent = btn.parentElement;
+    const buttons = parent.querySelectorAll('.opt-btn');
+    buttons.forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+
+    const fb = document.getElementById(feedbackId);
+    fb.style.display = 'block';
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '¡Correcto!';
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#b91c1c';
+      fb.textContent = 'Incorrecto. Intenta con otra opción.';
+    }
+  }
+</script>
+
+</body>
+</html>
