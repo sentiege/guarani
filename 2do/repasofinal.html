@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Súper Ejercitario de Guaraní — Examen</title>
+    <style>
+        :root {
+            --primary: #0038a8;
+            --secondary: #d52b1e;
+            --accent: #0f766e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+            --correct-bg: #dcfce7;
+            --correct-border: #16a34a;
+            --correct-text: #14532d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #dc2626;
+            --wrong-text: #7f1d1d;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 50%, var(--primary) 100%);
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin: 0;
+            font-size: 0.98rem;
+        }
+
+        .score-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 56, 168, 0.3);
+            font-weight: 600;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .badge-topic {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .badge-type {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 16px 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+
+        /* Estilos para preguntas de escribir (Completar) */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .text-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+        }
+
+        .check-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .check-btn:hover:not(:disabled) {
+            background: #115e59;
+        }
+
+        .check-btn:disabled {
+            background: #94a3b8;
+            cursor: default;
+        }
+
+        .feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border-left: 4px solid var(--correct-border);
+        }
+
+        .feedback.wrong {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border-left: 4px solid var(--wrong-border);
+        }
+
+        .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-content">
+            <h1>Súper Ejercitario de Guaraní (25 Ítems)</h1>
+            <p class="subtitle">Selección Múltiple • Completar / Escribir • Verdadero o Falso</p>
+        </div>
+    </header>
+
+    <div class="score-bar">
+        <span>Respondidas: <span id="answered-count">0</span> / <span id="total-count">0</span></span>
+        <span>Puntaje: <span id="score">0</span> pts</span>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <button class="reset-btn" onclick="initQuiz()">🔄 Mezclar Preguntas y Volver a Practicar</button>
+</div>
+
+<script>
+    const questions = [
+        // --- MONEDAS Y BILLETES ---
+        {
+            type: "mcq",
+            topic: "Monedas y Billetes",
+            q: "¿Cómo se dice correctamente '500 guaraníes' según tu guía?",
+            options: ["Po sa guaraní", "Saite guaraní", "Popoity guaraní", "Su guaraní"],
+            answer: 1,
+            explanation: "500 guaraníes se dice 'Saite guaraní' (y 50 guaraníes es 'Popoity guaraní')."
+        },
+        {
+            type: "fill",
+            topic: "Monedas y Billetes",
+            q: "Escribe cómo se dice en guaraní el billete de 20.000 guaraníes (pista: 20 = mokõipa, 1.000 = su):",
+            accepted: ["mokoipa su guarani", "mokõipa su guarani", "mokoipa su guaraní", "mokõipa su guaraní", "mokoipa su", "mokõipa su"],
+            displayAnswer: "Mokõipa su guarani",
+            explanation: "20 = mokõipa, 1.000 = su. Se dice 'Mokõipa su guarani'."
+        },
+        {
+            type: "tf",
+            topic: "Monedas y Billetes",
+            q: "Verdadero o Falso: El billete de 100.000 guaraníes se dice 'Sa su guarani'.",
+            answer: true,
+            explanation: "Verdadero. 'Sa' es 100 y 'Su' es 1.000 (100 x 1.000 = 100.000)."
+        },
+        {
+            type: "mcq",
+            topic: "Monedas y Billetes",
+            q: "¿Qué valor corresponde a 'Popoity guaraní'?",
+            options: ["50 guaraníes", "100 guaraníes", "5.000 guaraníes", "50.000 guaraníes"],
+            answer: 0,
+            explanation: "'Popoity guaraní' (coloquialmente 'cinco de a diez') equivale a la moneda de 50 guaraníes."
+        },
+        {
+            type: "fill",
+            topic: "Monedas y Billetes",
+            q: "Escribe cómo se dice el billete de 5.000 guaraníes:",
+            accepted: ["po su guarani", "po su guaraní", "po su"],
+            displayAnswer: "Po su guarani",
+            explanation: "5 = po, 1.000 = su -> 'Po su guarani'."
+        },
+
+        // --- HELIO VERA ---
+        {
+            type: "mcq",
+            topic: "Helio Vera",
+            q: "Hacer las cosas de manera improvisada, apurada o descuidada ('así nomás'), sin planificación ni rigor, se llama:",
+            options: ["Mbarete", "Ñembotavy", "Vai vai", "Py'aro"],
+            answer: 2,
+            explanation: "'Vai vai' describe esa costumbre de hacer las cosas sin rigor ni planificación."
+        },
+        {
+            type: "fill",
+            topic: "Helio Vera",
+            q: "¿Cómo se llama el rasgo cultural analizado por Helio Vera que consiste en hacerse el desentendido o ignorante frente a una responsabilidad?",
+            accepted: ["ñembotavy", "nembotavy"],
+            displayAnswer: "Ñembotavy",
+            explanation: "'Ñembotavy' es hacerse el desentendido para evitar compromisos o consecuencias."
+        },
+        {
+            type: "tf",
+            topic: "Helio Vera",
+            q: "Verdadero o Falso: El 'Mbarete' hace referencia al trabajo en equipo solidario y al respeto estricto de las leyes.",
+            answer: false,
+            explanation: "Falso. El 'Mbarete' es exactamente lo opuesto: la ley del más fuerte o el abuso del poder e influencia por encima de la ley."
+        },
+
+        // --- GRAMÁTICA GUARANÍ ---
+        {
+            type: "mcq",
+            topic: "Gramática",
+            q: "¿Cuál de estos grupos contiene únicamente sustantivos compuestos (Ha'e teroeta)?",
+            options: ["sy - ao - tupa", "popyte - kuatiahai", "py - po - ju", "apyka - pira - tetyma"],
+            answer: 1,
+            explanation: "'Popyte' (po + pyte) y 'kuatiahai' (kuatia + hai) unen dos palabras para formar un nuevo sustantivo."
+        },
+        {
+            type: "mcq",
+            topic: "Gramática",
+            q: "¿Por qué 'Luchi - vaka - jagua' NO es la respuesta correcta para sustantivos concretos comunes en la guía?",
+            options: ["Porque 'vaka' es abstracto", "Porque 'Luchi' es un nombre propio", "Porque son verbos", "Porque son adjetivos"],
+            answer: 1,
+            explanation: "'Luchi' es un sustantivo propio (nombre de persona), mientras que 'apyka - pira - tetyma' son todos concretos."
+        },
+        {
+            type: "tf",
+            topic: "Gramática",
+            q: "Verdadero o Falso: Las palabras 'py'aguapy' (paz) y 'tekoayhu' (amor/afecto) son sustantivos concretos.",
+            answer: false,
+            explanation: "Falso. Son sustantivos abstractos porque nombran sentimientos o estados que no se perciben con los sentidos."
+        },
+        {
+            type: "mcq",
+            topic: "Gramática",
+            q: "Identifica la opción que contiene solo adjetivos indefinidos (Ha'e teroja kuaa'ỹva):",
+            options: ["oimeraẽ - mbovy", "mbohapy - che - ñaña", "sa'yju - vevúi - amo", "sy - ao - tupa"],
+            answer: 0,
+            explanation: "'Oimeraẽ' (cualquiera) y 'mbovy' (pocos) son adjetivos indefinidos."
+        },
+
+        // --- ANÁLISIS DE TEXTO: DAVID GALEANO ---
+        {
+            type: "mcq",
+            topic: "Texto: David Galeano",
+            q: "En el texto 'Aníke ndepochy are', ¿qué significa el verbo 'etupanói'?",
+            options: ["Llena", "Saluda / pide la bendición", "Maltrata", "Deja atrás"],
+            answer: 1,
+            explanation: "'Etupanói' significa saludar pidiendo la bendición (costumbre tradicional de respeto hacia los padres)."
+        },
+        {
+            type: "fill",
+            topic: "Texto: David Galeano",
+            q: "En la frase 'Aníke vyroreíre ejahéi, ne'ambu'a térã nderovapuku chupekuéra', escribe la conjunción que significa 'o':",
+            accepted: ["tera", "térã", "terã", "téra"],
+            displayAnswer: "Térã",
+            explanation: "'Térã' es la conjunción disyuntiva que significa 'o' (mientras que 'ha' significa 'y')."
+        },
+        {
+            type: "mcq",
+            topic: "Texto: David Galeano",
+            q: "¿Cuál de estas palabras extraídas del texto de David Galeano es un SUSTANTIVO?",
+            options: ["emyanyhẽ", "eheja", "py'aro", "eñakãity"],
+            answer: 2,
+            explanation: "'Py'aro' significa 'rencor' (sustantivo). Las otras tres opciones son verbos en modo imperativo."
+        },
+        {
+            type: "tf",
+            topic: "Texto: David Galeano",
+            q: "Verdadero o Falso: El texto recomienda que, si tus padres te hacen enojar por pequeñeces ('vyroreíre'), es válido ponerles mala cara ('nderovapuku').",
+            answer: false,
+            explanation: "Falso. Dice 'Aníke vyroreíre ejahéi, ne'ambu'a térã nderovapuku chupekuéra. Upéva ndo'aporãi' (No los maltrates ni les pongas mala cara por pequeñeces; eso no está bien)."
+        },
+
+        // --- PURAHÉI TEKOSÃSORÃ ---
+        {
+            type: "mcq",
+            topic: "Purahéi Tekosãsorã",
+            q: "¿Qué significa la expresión 'Purahéi tekosãsorã'?",
+            options: ["Canto de cuna", "Canto de denuncia social / por la libertad", "Himno deportivo", "Poema romántico"],
+            answer: 1,
+            explanation: "'Tekosãso' significa libertad/emancipación. Es un canto de denuncia social que llama a despertar frente a la injusticia."
+        },
+        {
+            type: "mcq",
+            topic: "Purahéi Tekosãsorã",
+            q: "En 'Tetãgua sapukái', ¿qué representan los versos 'iñapysẽ ko'ẽtĩ / pytã, morotĩ, hovy / ñande poyvi joguaha'?",
+            options: ["El anochecer en el campo", "El amanecer con los colores de la bandera paraguaya (rojo, blanco y azul)", "Una tormenta fuerte", "La tristeza del pueblo"],
+            answer: 1,
+            explanation: "Simboliza la esperanza de un nuevo amanecer ('ko'ẽtĩ') reflejado en los tres colores de la bandera ('poyvi'): pytã, morotĩ, hovy."
+        },
+
+        // --- FONÉTICA Y SEMÁNTICA ---
+        {
+            type: "fill",
+            topic: "Semántica",
+            q: "Escribe el nombre técnico de las palabras tomadas del español y adaptadas al guaraní (como 'kavaju', 'vaka' o 'mesã'):",
+            accepted: ["hispanismos", "hispanismo"],
+            displayAnswer: "Hispanismos",
+            explanation: "¡Recuerda escribirlo con H y con p: 'Hispanismos'!"
+        },
+        {
+            type: "mcq",
+            topic: "Semántica",
+            q: "¿Qué relación semántica existe entre 'pyta' (talón) y 'pytã' (rojo)?",
+            options: ["Sinónimos", "Antónimos", "Parónimos", "Hispanismos"],
+            answer: 2,
+            explanation: "Son parónimos porque su escritura y pronunciación son muy parecidas, pero tienen significados totalmente distintos."
+        },
+        {
+            type: "mcq",
+            topic: "Fonética",
+            q: "¿Cuál de estas palabras contiene un DIPTONGO (dos vocales en una misma sílaba)?",
+            options: ["ka-'a", "o-ĩ", "pu-ra-héi", "u-ru-guái"],
+            answer: 2,
+            explanation: "En 'pu-ra-héi', las vocales 'éi' se pronuncian juntas en la misma sílaba formando un diptongo."
+        },
+        {
+            type: "tf",
+            topic: "Fonética",
+            q: "Verdadero o Falso: La palabra 'guaira' o 'uruguái' contiene un triptongo porque une tres vocales en una sola sílaba.",
+            answer: true,
+            explanation: "Verdadero. 'Guai-ra' y 'u-ru-guái' tienen tres vocales pronunciadas en un solo golpe de voz."
+        },
+        {
+            type: "mcq",
+            topic: "Semántica",
+            q: "Las parejas 'porã / vai' (lindo / feo) y 'tuicha / michĩ' (grande / chico) son ejemplos de:",
+            options: ["Sinónimos", "Antónimos", "Parónimos", "Homónimos"],
+            answer: 1,
+            explanation: "Son antónimos porque expresan significados opuestos."
+        },
+        {
+            type: "tf",
+            topic: "Fonética",
+            q: "Verdadero o Falso: En 'o-ĩ' hay un diptongo.",
+            answer: false,
+            explanation: "Falso. En 'o-ĩ' hay un adiptongo (hiato) porque las vocales se pronuncian en sílabas separadas."
+        },
+        {
+            type: "mcq",
+            topic: "Semántica",
+            q: "Palabras que se escriben o pronuncian igual pero tienen distinto significado según el contexto se llaman:",
+            options: ["Homónimos", "Parónimos", "Antónimos", "Hispanismos"],
+            answer: 0,
+            explanation: "Son homónimos: misma escritura o pronunciación, pero diferente significado según la oración."
+        }
+    ];
+
+    let score = 0;
+    let answered = 0;
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function normalizeText(str) {
+        return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getTypeLabel(type) {
+        if (type === "mcq") return "Selección Múltiple";
+        if (type === "fill") return "Completar / Escribir";
+        if (type === "tf") return "Verdadero o Falso";
+        return "";
+    }
+
+    function initQuiz() {
+        score = 0;
+        answered = 0;
+        updateScoreBoard();
+
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+
+        const shuffledQuestions = shuffle([...questions]);
+        document.getElementById('total-count').textContent = shuffledQuestions.length;
+
+        shuffledQuestions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            const badgesDiv = document.createElement('div');
+            badgesDiv.className = 'badges';
+
+            const topicBadge = document.createElement('span');
+            topicBadge.className = 'badge badge-topic';
+            topicBadge.textContent = `${index + 1}. ${item.topic}`;
+
+            const typeBadge = document.createElement('span');
+            typeBadge.className = 'badge badge-type';
+            typeBadge.textContent = getTypeLabel(item.type);
+
+            badgesDiv.appendChild(topicBadge);
+            badgesDiv.appendChild(typeBadge);
+
+            const qText = document.createElement('p');
+            qText.className = 'question-text';
+            qText.textContent = item.q;
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+
+            card.appendChild(badgesDiv);
+            card.appendChild(qText);
+
+            // Renderizar según tipo de ejercicio
+            if (item.type === "mcq") {
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                item.options.forEach((optText, optIndex) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = optText;
+
+                    btn.onclick = () => {
+                        const allBtns = optionsDiv.querySelectorAll('.option-btn');
+                        allBtns.forEach(b => b.disabled = true);
+
+                        answered++;
+                        if (optIndex === item.answer) {
+                            btn.classList.add('correct');
+                            score++;
+                            feedbackDiv.className = 'feedback show correct';
+                            feedbackDiv.innerHTML = `✅ <strong>¡Correcto!</strong> ${item.explanation}`;
+                        } else {
+                            btn.classList.add('wrong');
+                            allBtns[item.answer].classList.add('correct');
+                            feedbackDiv.className = 'feedback show wrong';
+                            feedbackDiv.innerHTML = `❌ <strong>Incorrecto.</strong> ${item.explanation}`;
+                        }
+                        updateScoreBoard();
+                    };
+
+                    optionsDiv.appendChild(btn);
+                });
+                card.appendChild(optionsDiv);
+
+            } else if (item.type === "tf") {
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                const tfOptions = [
+                    { label: "Verdadero", val: true },
+                    { label: "Falso", val: false }
+                ];
+
+                tfOptions.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt.label;
+
+                    btn.onclick = () => {
+                        const allBtns = optionsDiv.querySelectorAll('.option-btn');
+                        allBtns.forEach(b => b.disabled = true);
+
+                        answered++;
+                        if (opt.val === item.answer) {
+                            btn.classList.add('correct');
+                            score++;
+                            feedbackDiv.className = 'feedback show correct';
+                            feedbackDiv.innerHTML = `✅ <strong>¡Correcto!</strong> ${item.explanation}`;
+                        } else {
+                            btn.classList.add('wrong');
+                            allBtns[item.answer ? 0 : 1].classList.add('correct');
+                            feedbackDiv.className = 'feedback show wrong';
+                            feedbackDiv.innerHTML = `❌ <strong>Incorrecto.</strong> ${item.explanation}`;
+                        }
+                        updateScoreBoard();
+                    };
+
+                    optionsDiv.appendChild(btn);
+                });
+                card.appendChild(optionsDiv);
+
+            } else if (item.type === "fill") {
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'input-group';
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'text-input';
+                input.placeholder = 'Escribe tu respuesta aquí...';
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'check-btn';
+                checkBtn.textContent = 'Comprobar';
+
+                const evaluateFill = () => {
+                    const userVal = normalizeText(input.value);
+                    if (!userVal) return;
+
+                    input.disabled = true;
+                    checkBtn.disabled = true;
+                    answered++;
+
+                    const isCorrect = item.accepted.some(acc => normalizeText(acc) === userVal);
+
+                    if (isCorrect) {
+                        input.style.borderColor = 'var(--correct-border)';
+                        input.style.backgroundColor = 'var(--correct-bg)';
+                        score++;
+                        feedbackDiv.className = 'feedback show correct';
+                        feedbackDiv.innerHTML = `✅ <strong>¡Excelente!</strong> Respuesta esperada: <em>${item.displayAnswer}</em>. ${item.explanation}`;
+                    } else {
+                        input.style.borderColor = 'var(--wrong-border)';
+                        input.style.backgroundColor = 'var(--wrong-bg)';
+                        feedbackDiv.className = 'feedback show wrong';
+                        feedbackDiv.innerHTML = `❌ <strong>Revisa la escritura.</strong> La respuesta correcta es: <strong>${item.displayAnswer}</strong>. ${item.explanation}`;
+                    }
+                    updateScoreBoard();
+                };
+
+                checkBtn.onclick = evaluateFill;
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') evaluateFill();
+                });
+
+                inputGroup.appendChild(input);
+                inputGroup.appendChild(checkBtn);
+                card.appendChild(inputGroup);
+            }
+
+            card.appendChild(feedbackDiv);
+            container.appendChild(card);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateScoreBoard() {
+        document.getElementById('score').textContent = score;
+        document.getElementById('answered-count').textContent = answered;
+    }
+
+    initQuiz();
+</script>
+
+</body>
+</html>
